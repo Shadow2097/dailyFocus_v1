@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Focus | Minimalist Task List</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="logo-title">Daily<span class="gradient-text">Focus</span></h1>
+        <p class="current-date" id="current-date">Loading date...</p>
+      </div>
+      <div class="header-right">
+        <button id="btn-new-day" class="btn btn-secondary">
+          <i class="fa-solid fa-arrows-rotate"></i> Start New Day
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard/Progress Summary -->
+    <section class="dashboard-panel glass-panel">
+      <div class="progress-ring-container">
+        <svg class="progress-ring" width="120" height="120">
+          <circle class="progress-ring__circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+          <circle class="progress-ring__circle" id="progress-circle" stroke="url(#progress-gradient)" stroke-width="8" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+          <defs>
+            <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#4f46e5" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="progress-percent" id="progress-percent">0%</div>
+      </div>
+      <div class="stats-container">
+        <div class="stat-card">
+          <span class="stat-label">High-Level Tasks</span>
+          <span class="stat-value" id="stat-tasks-count">0/0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Subtasks Complete</span>
+          <span class="stat-value" id="stat-subtasks-count">0/0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Completion</span>
+          <div class="stat-progress-bar-wrapper">
+            <div class="stat-progress-bar" id="stat-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pomodoro Focus Panel -->
+    <section class="pomodoro-panel glass-panel" id="pomodoro-panel">
+      <div class="pomodoro-header">
+        <div class="pomodoro-title-group">
+          <span class="pomodoro-badge"><i class="fa-solid fa-stopwatch"></i> Focus Session</span>
+          <h3 class="pomodoro-task-title" id="pomodoro-task-title">No Active Task</h3>
+        </div>
+        <button class="pomodoro-close" id="btn-close-pomodoro" title="Cancel Session">&times;</button>
+      </div>
+      <div class="pomodoro-body">
+        <div class="pomodoro-timer" id="pomodoro-timer-display">20:00</div>
+        <div class="pomodoro-progress-container">
+          <div class="pomodoro-progress-bar" id="pomodoro-progress-bar" style="width: 100%;"></div>
+        </div>
+        <div class="pomodoro-controls">
+          <button class="btn btn-primary btn-pomodoro-play" id="btn-pomodoro-play-pause">
+            <i class="fa-solid fa-pause"></i> Pause
+          </button>
+          <button class="btn btn-secondary" id="btn-pomodoro-stop">
+            <i class="fa-solid fa-stop"></i> Stop
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Creator Form -->
+    <section class="creator-panel glass-panel">
+      <form id="form-new-task" class="task-form">
+        <div class="input-group">
+          <input type="text" id="task-title" placeholder="Add a high-level task for today..." autocomplete="off" required>
+        </div>
+        <div class="form-collapsible" id="form-collapsible">
+          <div class="input-group">
+            <textarea id="task-desc" placeholder="Add a short description..." rows="2"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-text" id="btn-cancel-task">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i> Add Daily Task
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tasks Lists Section -->
+    <main class="tasks-section">
+      <div class="section-header">
+        <h2 class="section-title">Today's Blueprint</h2>
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+      
+      <div id="tasks-list" class="tasks-list">
+        <!-- Dynamic Tasks Injection -->
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon"><i class="fa-regular fa-calendar-check"></i></div>
+        <h3>Your blueprint is empty</h3>
+        <p>What are you going to focus on today? Add a task to start tracking.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Modals -->
+  <!-- New Day Dialog Modal -->
+  <div id="modal-new-day" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-arrows-rotate gradient-text"></i> Start a New Day</h3>
+        <button class="modal-close" data-close="modal-new-day">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Choose how you would like to reset your task list for the new work day:</p>
+        <div class="modal-options">
+          <button class="modal-option-btn" id="btn-carry-over">
+            <div class="option-icon"><i class="fa-solid fa-forward"></i></div>
+            <div class="option-text">
+              <h4>Carry Over Incomplete</h4>
+              <p>Archive completed tasks, and move unfinished tasks to today.</p>
+            </div>
+          </button>
+          <button class="modal-option-btn warning" id="btn-clear-all">
+            <div class="option-icon"><i class="fa-solid fa-trash-can"></i></div>
+            <div class="option-text">
+              <h4>Clear Everything</h4>
+              <p>Permanently delete all tasks and subtasks for a fresh start.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-new-day">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="modal-edit-task" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-pen-to-square gradient-text"></i> Edit Item</h3>
+        <button class="modal-close" data-close="modal-edit-task">&times;</button>
+      </div>
+      <form id="form-edit-task">
+        <div class="modal-body">
+          <input type="hidden" id="edit-item-type" value="task"> <!-- 'task' or 'subtask' -->
+          <input type="hidden" id="edit-task-id" value="">
+          <input type="hidden" id="edit-subtask-id" value="">
+          
+          <div class="input-group">
+            <label for="edit-title">Title</label>
+            <input type="text" id="edit-title" required autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="edit-desc">Description</label>
+            <textarea id="edit-desc" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-edit-task">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Subtask Modal -->
+  <div id="modal-add-subtask" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-code-branch gradient-text"></i> Add Subtask</h3>
+        <button class="modal-close" data-close="modal-add-subtask">&times;</button>
+      </div>
+      <form id="form-add-subtask">
+        <div class="modal-body">
+          <input type="hidden" id="subtask-parent-id" value="">
+          <div class="input-group">
+            <label for="subtask-title">Title</label>
+            <input type="text" id="subtask-title" required autocomplete="off" placeholder="What needs to be done?">
+          </div>
+          <div class="input-group">
+            <label for="subtask-desc">Description</label>
+            <textarea id="subtask-desc" rows="2" placeholder="Add a short description (optional)..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-add-subtask">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Subtask</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pomodoro Complete Modal -->
+  <div id="modal-pomodoro-complete" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-trophy gradient-text"></i> Focus Session Complete!</h3>
+      </div>
+      <div class="modal-body">
+        <p class="pomodoro-congrats">Great job! You focused for 20 minutes.</p>
+        <p id="pomodoro-complete-prompt">Did you complete the task: <strong id="pomodoro-prompt-task-title">Task Name</strong>?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-pomodoro-complete-no">No, Keep Active</button>
+        <button class="btn btn-primary" id="btn-pomodoro-complete-yes">Yes, Mark Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Entry -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
