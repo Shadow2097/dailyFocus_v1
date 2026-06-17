@@ -9,6 +9,7 @@ Daily Focus is a premium, minimalist daily task management application designed 
 - **Daily Focus Dashboard**: Real-time progress trackers featuring a circular SVG indicator, custom stats, and overall progress meters.
 - **Clean Slate "New Day" Reset**: Choose to archive completed work and carry unfinished tasks forward, or clear everything for a fresh start.
 - **Filter Views**: Instantly view all tasks, active tasks, or completed tasks.
+- **Multiple Visual Themes**: Toggle on the fly between five premium visual styles: Midnight Indigo (Default), Nordic Aurora (Calming Teal), Sunset Amber (Warm Rose/Amber), Cyberpunk Neon (High-Contrast Pink/Cyan), and Alabaster Glass (Light Theme). Selected theme persists across sessions.
 - **Pomodoro Focus Timer**: Start a 20-minute countdown session for any task or subtask. Toggles play/pause, updates tab titles dynamically, plays a synthesized chime sound on expiration, and asks if the task was completed. Includes automatic elapsed time recovery across tab reloads/closes.
 - **Privacy First**: Zero databases or servers required—all tasks are saved strictly inside your local browser storage.
 

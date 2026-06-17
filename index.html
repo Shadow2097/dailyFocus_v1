@@ -26,6 +26,9 @@
         <p class="current-date" id="current-date">Loading date...</p>
       </div>
       <div class="header-right">
+        <button id="btn-theme-selector" class="btn btn-secondary" title="Change Theme">
+          <i class="fa-solid fa-palette"></i> Theme
+        </button>
         <button id="btn-new-day" class="btn btn-secondary">
           <i class="fa-solid fa-arrows-rotate"></i> Start New Day
         </button>
@@ -40,8 +43,8 @@
           <circle class="progress-ring__circle" id="progress-circle" stroke="url(#progress-gradient)" stroke-width="8" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
           <defs>
             <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#818cf8" />
-              <stop offset="100%" stop-color="#4f46e5" />
+              <stop offset="0%" stop-color="var(--svg-stop-1, #818cf8)" />
+              <stop offset="100%" stop-color="var(--svg-stop-2, #4f46e5)" />
             </linearGradient>
           </defs>
         </svg>
@@ -134,6 +137,84 @@
   </div>
 
   <!-- Custom Modals -->
+  <!-- Theme Selector Modal -->
+  <div id="modal-theme-selector" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-palette gradient-text"></i> Choose Visual Theme</h3>
+        <button class="modal-close" data-close="modal-theme-selector">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Select a color scheme for your focus session:</p>
+        <div class="theme-options-grid">
+          <!-- Midnight Indigo -->
+          <button class="theme-option-card active" data-theme="default">
+            <div class="theme-icon"><i class="fa-solid fa-moon"></i></div>
+            <div class="theme-info">
+              <span class="theme-name">Midnight Indigo</span>
+              <span class="theme-desc">Premium dark blue dashboard (Default)</span>
+            </div>
+            <div class="theme-swatch-preview">
+              <div class="theme-swatch-dot" style="background: #090d16;"></div>
+              <div class="theme-swatch-dot" style="background: #6366f1;"></div>
+            </div>
+          </button>
+          <!-- Nordic Aurora -->
+          <button class="theme-option-card" data-theme="aurora">
+            <div class="theme-icon"><i class="fa-solid fa-seedling"></i></div>
+            <div class="theme-info">
+              <span class="theme-name">Nordic Aurora</span>
+              <span class="theme-desc">Calming deep teal & forest accents</span>
+            </div>
+            <div class="theme-swatch-preview">
+              <div class="theme-swatch-dot" style="background: #081017;"></div>
+              <div class="theme-swatch-dot" style="background: #0d9488;"></div>
+            </div>
+          </button>
+          <!-- Sunset Amber -->
+          <button class="theme-option-card" data-theme="sunset">
+            <div class="theme-icon"><i class="fa-solid fa-circle-half-stroke"></i></div>
+            <div class="theme-info">
+              <span class="theme-name">Sunset Amber</span>
+              <span class="theme-desc">Warm obsidian background & rose gold</span>
+            </div>
+            <div class="theme-swatch-preview">
+              <div class="theme-swatch-dot" style="background: #150912;"></div>
+              <div class="theme-swatch-dot" style="background: #f43f5e;"></div>
+            </div>
+          </button>
+          <!-- Cyberpunk Neon -->
+          <button class="theme-option-card" data-theme="cyberpunk">
+            <div class="theme-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="theme-info">
+              <span class="theme-name">Cyberpunk Neon</span>
+              <span class="theme-desc">High-contrast neon pink & electric cyan</span>
+            </div>
+            <div class="theme-swatch-preview">
+              <div class="theme-swatch-dot" style="background: #020205;"></div>
+              <div class="theme-swatch-dot" style="background: #00f2fe;"></div>
+            </div>
+          </button>
+          <!-- Alabaster Glass -->
+          <button class="theme-option-card" data-theme="alabaster">
+            <div class="theme-icon"><i class="fa-solid fa-sun"></i></div>
+            <div class="theme-info">
+              <span class="theme-name">Alabaster Glass</span>
+              <span class="theme-desc">Organic warm-taupe light glass theme</span>
+            </div>
+            <div class="theme-swatch-preview">
+              <div class="theme-swatch-dot" style="background: #f8fafc;"></div>
+              <div class="theme-swatch-dot" style="background: #475569;"></div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-theme-selector">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- New Day Dialog Modal -->
   <div id="modal-new-day" class="modal-overlay">
     <div class="modal-card glass-panel">
