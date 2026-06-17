@@ -2,6 +2,7 @@
 let state = {
   tasks: [],
   filter: 'all', // 'all' | 'active' | 'completed'
+  theme: 'default', // 'default' | 'aurora' | 'sunset' | 'cyberpunk' | 'alabaster'
   pomodoro: {
     taskId: null,
     subtaskId: null,
@@ -14,6 +15,7 @@ let state = {
 
 const POMODORO_DEFAULT_DURATION = 20 * 60; // 20 minutes in seconds
 let pomodoroInterval = null;
+let pomodoroTickCount = 0; // Used to throttle localStorage writes to every 30 ticks
 
 
 // SVG Progress Circle configuration
@@ -37,11 +39,15 @@ const btnCancelTask = document.getElementById('btn-cancel-task');
 const tasksListEl = document.getElementById('tasks-list');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const btnNewDay = document.getElementById('btn-new-day');
+const btnThemeSelector = document.getElementById('btn-theme-selector');
 
 // Modal Elements
 const modalNewDay = document.getElementById('modal-new-day');
 const btnCarryOver = document.getElementById('btn-carry-over');
 const btnClearAll = document.getElementById('btn-clear-all');
+
+const modalThemeSelector = document.getElementById('modal-theme-selector');
+const themeOptionCards = document.querySelectorAll('.theme-option-card');
 
 const modalEditTask = document.getElementById('modal-edit-task');
 const formEditTask = document.getElementById('form-edit-task');
@@ -102,6 +108,11 @@ function loadState() {
       // Ensure filter resets on load
       state.filter = 'all';
 
+      // Ensure theme is set
+      if (!state.theme) {
+        state.theme = 'default';
+      }
+
       // Ensure pomodoro state is initialized
       if (!state.pomodoro) {
         state.pomodoro = {
@@ -136,6 +147,7 @@ function loadState() {
       state = {
         tasks: [],
         filter: 'all',
+        theme: 'default',
         pomodoro: {
           taskId: null,
           subtaskId: null,
@@ -181,8 +193,31 @@ function loadState() {
       isRunning: false,
       lastUpdated: null
     };
+    state.theme = 'default';
     saveState();
   }
+
+  // Apply visual theme
+  applyTheme(state.theme);
+}
+
+// Apply visual theme class to document body
+function applyTheme(themeName) {
+  // Clear other themes
+  document.body.className = '';
+  if (themeName && themeName !== 'default') {
+    document.body.classList.add('theme-' + themeName);
+  }
+
+  // Update theme option active class
+  themeOptionCards.forEach(card => {
+    const cardTheme = card.getAttribute('data-theme');
+    if (cardTheme === themeName) {
+      card.classList.add('active');
+    } else {
+      card.classList.remove('active');
+    }
+  });
 }
 
 // Save state to localStorage
@@ -238,6 +273,20 @@ function registerEventListeners() {
 
   // Start New Day modal actions
   btnNewDay.addEventListener('click', () => openModal(modalNewDay));
+
+  // Theme selector modal actions
+  btnThemeSelector.addEventListener('click', () => openModal(modalThemeSelector));
+
+  // Theme option clicks
+  themeOptionCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const selectedTheme = card.getAttribute('data-theme');
+      state.theme = selectedTheme;
+      saveState();
+      applyTheme(selectedTheme);
+      closeModal(modalThemeSelector);
+    });
+  });
   
   btnCarryOver.addEventListener('click', () => {
     // Keep incomplete tasks, discard completed ones
@@ -736,6 +785,7 @@ function startCountdownInterval() {
   if (pomodoroInterval) {
     clearInterval(pomodoroInterval);
   }
+  pomodoroTickCount = 0; // Reset throttle counter on each new countdown start
   pomodoroInterval = setInterval(tick, 1000);
 }
 
@@ -744,7 +794,13 @@ function tick() {
 
   if (state.pomodoro.timeLeft > 0) {
     state.pomodoro.timeLeft--;
-    saveState();
+    pomodoroTickCount++;
+    // Throttle localStorage writes: only persist every 30 seconds during
+    // active countdown. The UI still updates every second. On pause, stop,
+    // or completion, saveState() is still called immediately.
+    if (pomodoroTickCount % 30 === 0) {
+      saveState();
+    }
     updatePomodoroUI();
   } else {
     // Time's up!
